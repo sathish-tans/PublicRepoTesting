@@ -1,0 +1,6 @@
+#Store metainfo properties
+#Sat Oct 31 16:47:10 UTC 2026
+SAP-MigrationApproach=STANDARD
+SAP-PIPOMigrated=true
+SAP_FORCE_COMPATIBILITY=true
+description=System\: N75, System version\: 7.50, Pattern\: Point-to-Point Asynchronous, Migration Approach\: Standard, Type\: Integrated Configuration, PO Artifact Name\: *|*|WildCardSender_SI_Out_Shipment|http\://pielevation.com|F2F_Party|F2F_BC
