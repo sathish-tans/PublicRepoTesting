@@ -1,0 +1,144 @@
+<?xml version="1.0" encoding="utf-8"?>
+<wsdl:definitions targetNamespace="http://sapcd.com/bsnagt"
+	xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/" xmlns:xsd="http://www.w3.org/2001/XMLSchema"
+	xmlns:soap="http://schemas.xmlsoap.org/wsdl/soap/" xmlns:http="http://schemas.xmlsoap.org/wsdl/http/"
+	xmlns:mime="http://schemas.xmlsoap.org/wsdl/mime/" xmlns:tns="http://sapcd.com/bsnagt"
+	xmlns:wsp="http://schemas.xmlsoap.org/ws/2004/09/policy"
+	xmlns:wsu="http://docs.oasis-open.org/wss/2004/01/oasis-200401-wss-wssecurity-utility-1.0.xsd"
+	xmlns:n1="https://bsnschemas.netweaver.neo.com/bsnflow">
+
+	<wsdl:documentation>Banking Services Network Operations - WSDL with no
+		policies - meant to be used
+		as abstract WSDL
+	</wsdl:documentation>
+	<wsdl:types>
+		<xsd:schema targetNamespace="https://bsnschemas.netweaver.neo.com/bsnflow"
+			xmlns:xi0="https://bsnschemas.netweaver.neo.com/bsnflow" xmlns:xi1="http://sapcd.com/bsnagt"
+			xmlns="https://bsnschemas.netweaver.neo.com/bsnflow">
+			<xsd:import namespace="http://sapcd.com/bsnagt" />
+			<xsd:element name="BSNMessage" type="xi1:BSNMessage" />
+		</xsd:schema>
+		<xsd:schema targetNamespace="http://sapcd.com/bsnagt"
+			xmlns:xi0="https://bsnschemas.netweaver.neo.com/bsnflow" xmlns:xi1="http://sapcd.com/bsnagt"
+			xmlns="http://sapcd.com/bsnagt">
+		<xsd:complexType name="BSNMessage">
+ 			<xsd:annotation>
+  			<xsd:documentation xml:lang="EN">Structure of the Generic BSN Message</xsd:documentation> 
+  			</xsd:annotation>
+ 			<xsd:sequence>
+  				<xsd:element name="SenderId" type="SenderId" /> 
+ 				<xsd:element name="ReceiverId" type="ReceiverId" /> 
+  				<xsd:element name="MessageType" type="MessageType" /> 
+ 				<xsd:element name="FileName" type="FileName" /> 
+ 				<xsd:element name="NumberOfRecords" type="NumberOfRecords" /> 
+  				<xsd:element name="MessageId" type="MessageId" /> 
+  				<xsd:element name="MessageContent" type="MessageContent" /> 
+  			</xsd:sequence>
+  			</xsd:complexType>
+ 			<xsd:simpleType name="ReceiverId">
+ 				<xsd:annotation>
+ 				 <xsd:documentation xml:lang="EN">Receiver of this Message</xsd:documentation> 
+  				</xsd:annotation>
+  				<xsd:restriction base="xsd:string" /> 
+ 			 </xsd:simpleType>
+			<xsd:simpleType name="SenderId">
+ 				<xsd:annotation>
+  					<xsd:documentation xml:lang="EN">Sender of this Message</xsd:documentation> 
+  				</xsd:annotation>
+  				<xsd:restriction base="xsd:string" /> 
+  			</xsd:simpleType>
+			<xsd:simpleType name="FileName">
+				<xsd:annotation>
+					<xsd:documentation xml:lang="EN"> Set out of the
+						filename
+						defined during format creation.
+					</xsd:documentation>
+				</xsd:annotation>
+				<xsd:restriction base="xsd:string" />
+			</xsd:simpleType>
+			<xsd:simpleType name=" NumberOfRecords ">
+				<xsd:annotation>
+  					<xsd:documentation xml:lang="EN">Number of records inside the MessageContent </xsd:documentation> 
+ 				 </xsd:annotation>
+ 				 <xsd:restriction base="xsd:integer" /> 
+  			</xsd:simpleType>
+			<xsd:simpleType name="MessageContent">
+				<xsd:annotation>
+					<xsd:documentation xml:lang="EN">Message string in the
+						Inbound Message. This tag shall include the format created by
+						DMEE.
+						This format could either be an existing format, a bank
+						specific
+						format or a generic format that is going to be mapped to a
+						bank
+						specific format within BSN. As shown in the example the
+						Message
+						tag shall be optionally encrypted using keys stored in
+						STRUST
+						assigned to a BSN application. The rest of the SOAP Body
+						needs to
+						be unencrypted in any case. Open: In case the encryption
+						shall use
+						banks certificate a mapping of bank identifier to
+						certificate is
+						needed.
+					</xsd:documentation>
+				</xsd:annotation>
+				<xsd:restriction base="xsd:string" />
+			</xsd:simpleType>
+			<xsd:simpleType name="MessageId">
+				<xsd:annotation>
+					<xsd:documentation xml:lang="EN">
+						For tracking purposes
+						this is currently defined as a unique ID per corporate.
+						Generically speaking, this ID should be unique from the
+						perspective of the sender. Avatar cannot depend on this ID being
+						unique in the landscape
+						however and so will need to augment this
+						identifier to obtain a unique identifer across parties for the
+						integration flow.
+					</xsd:documentation>
+				</xsd:annotation>
+				<xsd:restriction base="xsd:string" />
+			</xsd:simpleType>
+			<xsd:simpleType name="MessageType">
+				<xsd:annotation>
+					<xsd:documentation xml:lang="EN">Type tag that
+						indicates the type of message.
+						Possible values for tag MessageType
+						need to be defined between BSN Agent and BSN.
+						See the BSN Agent
+						specification
+					</xsd:documentation>
+				</xsd:annotation>
+				<xsd:restriction base="xsd:string" />
+			</xsd:simpleType>
+		</xsd:schema>
+	</wsdl:types>
+	<wsdl:message name="BSNMessage">
+		<wsdl:documentation>Generic WS Message for BSN</wsdl:documentation>
+		<wsdl:part name="BSNMessage" element="n1:BSNMessage" />
+	</wsdl:message>
+
+	<wsdl:portType name="BSNInterface_In">
+		<wsdl:operation name="BSNOperation">
+			<wsdl:input message="tns:BSNMessage" />
+		</wsdl:operation>
+	</wsdl:portType>
+	<wsdl:binding name="BSNBinding" type="tns:BSNInterface_In">
+		<soap:binding transport="http://schemas.xmlsoap.org/soap/http"
+			style="document" />
+		<wsdl:operation name="BSNOperation">
+			<soap:operation soapAction="http://sap.com/xi/WebService/soap1.1" />
+			<wsdl:input>
+				<soap:body use="literal" />
+			</wsdl:input>
+		</wsdl:operation>
+	</wsdl:binding>
+	<wsdl:service name="BSNService">
+		<wsdl:port name="BSNPort" binding="tns:BSNBinding">
+			<soap:address
+				location="https://bsnflow-hsbc.netweaver.neo.com/BSNInterface" />
+		</wsdl:port>
+	</wsdl:service>
+</wsdl:definitions>
