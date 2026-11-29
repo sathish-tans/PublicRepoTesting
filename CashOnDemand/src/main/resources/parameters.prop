@@ -1,6 +1,6 @@
-#Tue Nov 17 15:49:26 UTC 2026
-sftp_user=sftp
+#Sun Nov 29 08:44:12 IST 2026
 address=https\://c5700-iflmap.hcisb.int.sap.eu2.hana.ondemand.com/cxf/orange/async
-sftp_server=ld8282.wdf.sap.corp
-subject=cn\=picouser.sap.corp,ou\=avatar infra,o\=sap,c\=de
 issuer=cn\=sapnetca_g2,o\=sap,l\=walldorf,c\=de
+sftp_server=ld8282.wdf.sap.corp
+sftp_user=sftp
+subject=cn\=picouser.sap.corp,ou\=avatar infra,o\=sap,c\=de

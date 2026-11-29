@@ -32,7 +32,7 @@ Import-Package: com.sap.esb.application.services.cxf.interceptor,com.sap
  "
 Origin-Bundle-Name: CashOnDemand
 Bundle-Name: CashOnDemand
-Bundle-Version: 3.0.5
+Bundle-Version: 3.0.6
 SAP-NodeType: IFLMAP
 Origin-ModifiedDate: 1794930569953
 Import-Service: com.sap.esb.camel.endpoint.configurator.api.EndpointConf
